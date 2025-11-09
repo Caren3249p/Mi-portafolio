@@ -1,93 +1,139 @@
 ---
 import GitHub from "./icons/GitHub.astro"
-import NextJS from "./icons/NextJS.astro"
-import Tailwind from "./icons/Tailwind.astro"
-import Link from "./icons/Link.astro"
+import ReactIcon from "./icons/React.astro"
+import NestIcon from "./icons/Nest.astro"
+import FlutterIcon from "./icons/Flutter.astro"
+import PythonIcon from "./icons/Python.astro"
 import LinkButton from "./LinkButton.astro"
 
+// 🎨 Etiquetas (con gradiente y fondo claro)
 const TAGS = {
-  NEXT: {
-    name: "Next.js",
-    class: "bg-black text-white",
-    icon: NextJS,
+  NEST: {
+    name: "NestJS",
+    bg: "bg-gradient-to-br from-[#ff7b8a]/30 to-[#E0234E]/40 border border-[#E0234E]/30 backdrop-blur-md",
+    text: "text-[#FF8AAE]",
+    icon: NestIcon,
+    iconSize: "size-4",
   },
-  TAILWIND: {
-    name: "Tailwind CSS",
-    class: "bg-[#003159] text-white",
-    icon: Tailwind,
+  REACT: {
+    name: "React",
+    bg: "bg-gradient-to-br from-[#61DAFB]/25 to-[#1991C2]/40 border border-[#61DAFB]/20 backdrop-blur-md",
+    text: "text-[#61DAFB]",
+    icon: ReactIcon,
+    iconSize: "size-4",
+  },
+  FLUTTER: {
+    name: "Flutter",
+    bg: "bg-gradient-to-br from-[#44D1FD]/25 to-[#0077B5]/40 border border-[#44D1FD]/20 backdrop-blur-md",
+    text: "text-[#44D1FD]",
+    icon: FlutterIcon,
+    iconSize: "w-3.5 h-3.5", // 👈 más pequeño
+  },
+  PYTHON: {
+    name: "Python",
+    bg: "bg-gradient-to-br from-[#FFD43B]/30 to-[#3776AB]/40 border border-[#FFD43B]/25 backdrop-blur-md",
+    text: "text-[#FFD43B]",
+    icon: PythonIcon,
+    iconSize: "size-4",
   },
 }
+
+
+// 🧩 Proyectos
 const PROJECTS = [
   {
-    title: "SVGL - A beautiful library with SVG logos",
+    title: "Bioconecta",
     description:
-      "Biblioteca de logos SVG de las marcas más populares. +10k visitas al mes. +2K svgs descargados. Creado desde cero con Next.js, React y Tailwind CSS.",
-    link: "https://svgl.vercel.app/",
-    github: "https://github.com/pheralb/svgl",
-    image: "/projects/svgl.webp",
-    tags: [TAGS.NEXT, TAGS.TAILWIND],
+      "Plataforma para la gestión de proyectos biotecnológicos e innovación universitaria. Desarrollada con NestJS, MySQL y React.",
+    link: "https://github.com/Caren3249p/Bioconecta-definitivo",
+    image: "/projects/bioconecta.webp",
+    tags: [TAGS.NEST, TAGS.REACT],
   },
   {
-    title: "AdventJS - Retos de programación con JavaScript y TypeScript",
+    title: "Mekato App",
     description:
-      "Plataforma gratuita con retos de programación. Más de 1 millón de visitas en un mes. +50K retos completados. Creada desde cero con Next.js, React y Tailwind CSS.",
-    link: "https://adventjs.dev",
-    image: "/projects/adventjs.webp",
-    tags: [TAGS.NEXT, TAGS.TAILWIND],
+      "Aplicación móvil de reservas y pedidos para restaurantes, creada con Flutter. Incluye autenticación, notificaciones y base de datos local.",
+    link: "https://github.com/Caren3249p/mekato",
+    image: "/projects/mekato.webp",
+    tags: [TAGS.FLUTTER],
+  },
+  {
+    title: "SAFI 1.0",
+    description:
+      "Sistema de gestión de asesorías universitarias. Backend en Python con SQLAlchemy y frontend en HTML/CSS.",
+    link: "https://github.com/Caren3249p/PROYECTOSAFI.1.0",
+    image: "/projects/safi.webp",
+    tags: [TAGS.PYTHON],
+  },
+  {
+    title: "MoviesApp",
+    description:
+      "App móvil para explorar y guardar películas favoritas con autenticación biométrica. Creada con Flutter.",
+    link: "https://github.com/Caren3249p/lab_peliculas",
+    image: "/projects/movies.webp",
+    tags: [TAGS.FLUTTER],
   },
 ]
 ---
 
-<div class="flex flex-col gap-y-16">
+<!-- 💼 Sección de proyectos -->
+<div class="flex flex-col gap-y-24">
   {
-    PROJECTS.map(({ image, title, description, tags, link, github }) => (
-    <article class="flex flex-col space-x-0 space-y-8 group md:flex-row md:space-x-8 md:space-y-0">
-  <div class="w-full md:w-1/2">
-    <div class="relative flex flex-col items-center col-span-6 row-span-5 gap-8 transition duration-500 ease-in-out transform shadow-xl overflow-clip rounded-xl sm:rounded-xl md:group-hover:-translate-y-1 md:group-hover:shadow-2xl lg:border lg:border-gray-800 lg:hover:border-gray-700 lg:hover:bg-gray-800/50">
-      <img alt="Recién llegado vs 5 años en Nueva Zelanda" class="object-cover object-top w-full h-56 transition duration-500 sm:h-full md:scale-110 md:group-hover:scale-105" loading="lazy" src={image} />
-    </div>
-  </div>
+    PROJECTS.map(({ image, title, description, tags, link }) => (
+      <article class="flex flex-col md:flex-row gap-10 items-center group">
+        
+        <!-- 🖼️ Imagen -->
+        <div class="w-full md:w-1/2">
+          <div
+            class="relative overflow-hidden rounded-2xl border border-gray-800 bg-gradient-to-br from-gray-900/70 to-gray-950/80 shadow-xl transition-all duration-500 group-hover:-translate-y-1 group-hover:shadow-indigo-500/30 group-hover:border-indigo-500/40"
+          >
+            <img
+              alt={title}
+              src={image}
+              loading="lazy"
+              class="object-cover object-center w-full h-64 md:h-80 rounded-2xl transition-transform duration-500 group-hover:scale-105"
+            />
+          </div>
+        </div>
 
-  <div class="w-full md:w-1/2 md:max-w-lg">
-    <h3 class="text-2xl font-bold text-gray-800 dark:text-gray-100">
-      {title}
-    </h3>
-    <div class="flex flex-wrap mt-2">
-      <ul class="flex flex-row mb-2 gap-x-2">
-          {tags.map((tag) => (
-            <li>
-              <span
-                class={`flex gap-x-2 rounded-full text-xs ${tag.class} py-1 px-2 `}
-              >
-                <tag.icon class="size-4" />
-                {tag.name}
-              </span>
-            </li>
-          ))}
-        </ul>
+        <!-- 📋 Descripción -->
+        <div class="w-full md:w-1/2 space-y-5">
+          <h3 class="text-3xl font-semibold text-gray-100 group-hover:text-indigo-400 transition-colors duration-300">
+            {title}
+          </h3>
 
-      <div class="mt-2 text-gray-700 dark:text-gray-400">{description}</div>
-      <footer class="flex items-end justify-start mt-4 gap-x-4">
-          {github && (
-            <LinkButton href={github}>
-              <GitHub class="size-6" />
-              Code
-              
-            </LinkButton>
-          )}
-          {link && (
+          <!-- 🧠 Tecnologías -->
+          <ul class="flex flex-wrap gap-3">
+            {tags.map((tag) => (
+              <li>
+                <span
+                  class={`flex items-center gap-2 px-3 py-1.5 rounded-full text-sm font-medium transition-all duration-300 hover:scale-105 shadow-sm ${tag.bg}`}
+                >
+                  <span class="flex items-center justify-center size-5">
+                    <tag.icon class="size-4" />
+                  </span>
+                  <span class={`tracking-wide ${tag.text}`}>
+                    {tag.name}
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ul>
+
+          <!-- 📖 Descripción -->
+          <p class="text-gray-400 leading-relaxed text-justify">
+            {description}
+          </p>
+
+          <!-- 🔗 Botón GitHub -->
+          <footer>
             <LinkButton href={link}>
-              <Link class="size-4" />
-              Preview
+              <GitHub class="size-5" />
+              Ver en GitHub
             </LinkButton>
-          )}
-        </footer>
-    </div>
-  </div>
-</article>
+          </footer>
+        </div>
+      </article>
     ))
   }
 </div>
-
-
-

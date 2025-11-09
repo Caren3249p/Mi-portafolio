@@ -1,0 +1,27 @@
+---
+const { class: className = "size-10" } = Astro.props;
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 256 256"
+  class={className}
+>
+  <!-- Capa base (forma principal del logo de Flutter) -->
+  <path
+    fill="#44D1FD"
+    d="M128 0L0 128l45.3 45.3L218.7 0H128zM128 141.3L45.3 224l45.3 45.3 82.7-82.7H128z"
+  />
+
+  <!-- Sombra y efecto tridimensional -->
+  <path
+    fill="#1FBCFD"
+    d="M90.6 269.3L45.3 224l82.7-82.7h82.7l-120.1 128z"
+  />
+
+  <!-- Detalle brillante -->
+  <path
+    fill="#08589C"
+    d="M128 141.3l-37.4 37.4L128 224l37.4-37.4z"
+  />
+</svg>

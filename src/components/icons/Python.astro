@@ -1,0 +1,19 @@
+---
+const { class: className = "size-6" } = Astro.props;
+---
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 256 255"
+  class={className}
+>
+  <defs>
+    <linearGradient id="pythonGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3776AB" />
+      <stop offset="100%" stop-color="#FFD43B" />
+    </linearGradient>
+  </defs>
+  <path
+    fill="url(#pythonGradient)"
+    d="M126.9 0C58.9 0 62.5 31 62.5 31v31h65v9H50.8S0 67.6 0 135.9c0 68.2 43.8 65.8 43.8 65.8H66v-33s-1.4-43.8 43.8-43.8h65V135H66s-25.8-1.5-25.8 25.8v45.3S35.7 255 126.9 255c91.3 0 93.6-64.2 93.6-64.2V0h-93.6zM97.7 224.8a11.3 11.3 0 110-22.6 11.3 11.3 0 010 22.6zM158.3 31.6a11.3 11.3 0 110 22.6 11.3 11.3 0 010-22.6z"
+  />
+</svg>
